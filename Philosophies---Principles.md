@@ -1,5 +1,3 @@
-# Philosophies/Principles
-
 This page will discuss the general principles and philosophies applied in this framework.
 
 It is also **highly** recommended that you apply these principles when writing everyday css.
