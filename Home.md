@@ -1,5 +1,6 @@
 # SCSS Framework based on [BEM](http://getbem.com/introduction/) and [SMACSS](https://smacss.com/) 
 ## inspired by [InuitCSS](https://github.com/inuitcss/inuitcss)
+### Full Credit to [@larrybotha](https://github.com/larrybotha) for building this styleguide.
 
 The goal of this wiki is to attempt to cover usage for the framework and answer some basic questions you might have.
 
@@ -16,4 +17,3 @@ The following structure will be used in this wiki:
 * FAQ (::TODO)
 * Closing Thoughts (::TODO)
 
-### Full Credit to [@larrybotha](https://github.com/larrybotha) for building this styleguide.
