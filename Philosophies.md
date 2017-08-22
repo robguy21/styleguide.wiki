@@ -10,16 +10,16 @@ It is also **highly** recommended that you apply these principles when writing e
 
 Let's break down what **BEM** means for you:
 * Block: The `base` (or `root`) of your component.
-* * Cannot have child Blocks.
-* * Denoted by `nothing`
+    * Cannot have child Blocks.
+    * Denoted by `nothing`
 
 * Element: A building block of your component 
-* * Can have child Elements
-* * Denoted by `__` such that: `.$(base)__$(element)`
+    * Can have child Elements
+    * Denoted by `__` such that: `.$(base)__$(element)`
 
 * Modifier: A modifier of some `Element` or `Block`
-* * Should not have child Elements
-* * Denoted by `--` such that: `.$(base)--$(modifier)` or `.$(base)__$(element)--$(modifier)`
+    * Should not have child Elements
+    * Denoted by `--` such that: `.$(base)--$(modifier)` or `.$(base)__$(element)--$(modifier)`
 
 
 When creating a new component you need to keep in mind what the HTML structure of this component will be. This will play the primary role when it comes to naming your component's classes.
@@ -141,8 +141,53 @@ The expected `html` for the above is fairly safe to assume to be along the lines
 
 ## SMACSS
 
-## 7-1
+**Smaccs** (Scalable and Modular Architecture for CSS) is a styleguide for writing... you guessed it... Scalable and Modular Architecture for CSS.
 
-## General Principles
+I could spend pages and pages talking about smaccs (approximately 21 pages if we're including an About, Introduction, and Resources). But I won't- because you can find all of that over at [Jonathan Snook's website about smaccs](https://smacss.com/book/about).
+
+Essentially SMACSS suggests 5 levels of CSS Rules - **Base**, **Layout**, **Module**, **State**, and **Theme**.
+
+This framework has a folder structure loosely based on the 5 levels which may not be clear initially. I will discuss this in the `Folder Layout` (or whatever I've called it) section.
+
+This impacts you in the following ways-
+* *Base* styles are typically taken care of, the framework does a decent job of flushing unwanted styles and standardizing the look across browsers, it makes no attempt to predict what you want to do with it, it just gives you a pretty neat starting point.
+
+* *Layout* rules are more defined by the folder structures and folder-specific components.
+
+* *Modules* are what you'll be writing, mostly. Sure you may initially touch on some *Base* styles but you'll find yourself playing in this area for the majority of your time.
+
+* *State* this ties in with modules. You may have some `.primary-menu` that has a state of being collapsed or hidden (denoted as `.primary-menu .primary-menu--is-hidden`. The important take away here is when designing your components state-specific styles should be seen as separate from your normal styles, this differentiating must be made clear in how you write your css and is mostly achieved by following BEM.
+
+* *Theme* rules are an area where you will rarely find yourself. For now I will avoid this section since it will only impact you once every `x` projects and a solution specific to the project will most likely be defined and solved at the start of the project.
+
+Some suggestions I'd personally enforce are the following:
+
+* When changing *state* classes do not modify the *Base* class. Such that `.my-class` will never be modified to `.my-class--is-open` but rather `.my-class.my-class--is-open` and `.my-class.my-class--is-closed`
+
+* Avoid general *state* names such as `.is-red` `.is-open` and `.open` or `.closed` as these have a high chance of colliding with someone else in the project.
+
+* Let your parent dictate *state*, so if some child *Element* is modified when the sky is blue your container would receive the modification of state and apply it to the child. Example below
+
+```scss
+.base {
+    position: relative;
+    display: block;
+    
+    &.base--sky-is-blue {
+        & > .element {
+            background-color: #0000ff;
+        }
+    }
+}
+    .element {
+        background-color: #fff;
+    }
+```
+
+## General Principles // @todo
 
 ## Why this matters
+
+By following these standard conventions it makes working with this framework incredibly easy to understand. These guidelines is what the framework was built on and has proven itself incredibly well designed and thoroughly easy to use on medium teams and I cannot foresee any issue migrating this framework to a larger team **if all these principles are followed**.
+
+At the end of the day this framework is really just a launching pad for you to write the CSS of your app/blog/porn-site in a scalable way that follows good-practices.
