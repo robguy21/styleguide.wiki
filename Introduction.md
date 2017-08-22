@@ -3,7 +3,7 @@
 
 The goal of this wiki is to attempt to cover usage for the framework and answer some basic questions you might have.
 
-I'd like to first off draw attention to the fact that this repo is forked from @larrybotha's [here](https://github.com/larrybotha/styleguide). I am in no way taking ownership of this (what I will further to) this framework.
+I'd like to first off draw attention to the fact that this repo is forked from @larrybotha's [here](https://github.com/larrybotha/styleguide). I am in no way taking ownership of this (what I will refer to as) this framework.
 
 This wiki will also *never* attempt to argue it's viability versus Bootstrap or any other css framework.
 
